@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С наступающим Новым годом, Саша! ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #fff5f7 0%, #f3e8ff 45%, #e6f0ff 100%);
+      color: #4a3f4b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Падающий снег */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.9);
+      user-select: none;
+      animation: fall linear infinite;
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* Мягкая гирлянда сверху */
+    .garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 10px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50%;
+      margin-top: -2px;
+      animation: twinkle 2s infinite alternate ease-in-out;
+    }
+
+    .bulb:nth-child(odd) {
+      background: #ffd6a5;
+      box-shadow: 0 0 12px 3px rgba(255, 214, 165, 0.8);
+    }
+
+    .bulb:nth-child(even) {
+      background: #ffcad4;
+      box-shadow: 0 0 12px 3px rgba(255, 202, 212, 0.8);
+      animation-delay: 1s;
+    }
+
+    .bulb:nth-child(3n) {
+      background: #fff3b0;
+      box-shadow: 0 0 12px 3px rgba(255, 243, 176, 0.9);
+      animation-delay: 0.5s;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Карточка */
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 28px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(186, 148, 175, 0.22);
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .emoji-top {
+      font-size: 40px;
+      margin-bottom: 16px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1, h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      color: #5c3d4e;
+      line-height: 1.25;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 32px;
+    }
+
+    h2 {
+      font-size: 29px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #8a7080;
+      margin-bottom: 26px;
+      line-height: 1.5;
+    }
+
+    .step-indicator {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #b58d9f;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    /* Кнопки */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      position: relative;
+    }
+
+    .btn {
+      width: 100%;
+      max-width: 280px;
+      padding: 15px 24px;
+      border-radius: 50px;
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e89eb8 0%, #d4a5c9 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(212, 165, 201, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(212, 165, 201, 0.55);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.9);
+      color: #6b4e5e;
+      border: 1px solid #ead6e0;
+      box-shadow: 0 4px 12px rgba(186, 148, 175, 0.12);
+    }
+
+    .btn-soft:hover {
+      background: #fff8fa;
+      border-color: #d9b3c4;
+      transform: translateY(-2px);
+    }
+
+    /* Убегающая кнопка */
+    #runaway-btn {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
+    }
+
+    .hint-text {
+      min-height: 20px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #b57b93;
+      font-style: italic;
+    }
+
+    /* Ползунок */
+    .slider-box {
+      margin: 26px 0 30px;
+    }
+
+    .percent-display {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 600;
+      color: #d17c9c;
+      margin-bottom: 12px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 10px;
+      background: linear-gradient(to right, #f3c6d8 0%, #f3c6d8 50%, #efe6eb 50%, #efe6eb 100%);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #e091b0;
+      box-shadow: 0 3px 10px rgba(224, 145, 176, 0.45);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #e091b0;
+      box-shadow: 0 3px 10px rgba(224, 145, 176, 0.45);
+    }
+
+    .love-caption {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #8a7080;
+      min-height: 22px;
+    }
+
+    /* Финал */
+    .final-heart {
+      font-size: 52px;
+      margin-bottom: 14px;
+      display: inline-block;
+      animation: heartbeat 1.4s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.15); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 99;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Гирлянда -->
+  <div class="garland" id="garland"></div>
+
+  <!-- Снег -->
+  <div class="snow-container" id="snow-container"></div>
+
+  <!-- Основная карточка -->
+  <div class="card">
+
+    <!-- Экран 1: Приветствие -->
+    <div class="screen active" id="screen-1">
+      <div class="emoji-top">🎄✨</div>
+      <h1>Саша, с наступающим новым годом! Пройди этот маленький тест ради нас</h1>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="nextScreen(2)">Продолжить</button>
+      </div>
+    </div>
+
+    <!-- Экран 2: Вопрос 1 (убегающий Porsche) -->
+    <div class="screen" id="screen-2">
+      <div class="step-indicator">Вопрос 1 из 3</div>
+      <div class="emoji-top">💕</div>
+      <h2>Кого ты больше любишь, свою машину или меня?</h2>
+      <div class="btn-group" id="runaway-area">
+        <button class="btn btn-primary" onclick="nextScreen(3)">Меня</button>
+        <button class="btn btn-soft" id="runaway-btn">Porsche Cayenne</button>
+      </div>
+      <div class="hint-text" id="runaway-hint"></div>
+    </div>
+
+    <!-- Экран 3: Вопрос 2 -->
+    <div class="screen" id="screen-3">
+      <div class="step-indicator">Вопрос 2 из 3</div>
+      <div class="emoji-top">🚘</div>
+      <h2>Какую машину легче содержать?</h2>
+      <div class="btn-group">
+        <button class="btn btn-soft" onclick="nextScreen(4)">Range Rover Sport</button>
+        <button class="btn btn-soft" onclick="nextScreen(4)">Porsche Cayenne</button>
+      </div>
+    </div>
+
+    <!-- Экран 4: Вопрос 3 (шкала 0-100%) -->
+    <div class="screen" id="screen-4">
+      <div class="step-indicator">Вопрос 3 из 3</div>
+      <div class="emoji-top">🥰</div>
+      <h2>Насколько сильно ты меня любишь?</h2>
+      <div class="slider-box">
+        <div class="percent-display" id="percent-value">50%</div>
+        <input type="range" id="love-slider" min="0" max="100" value="50" oninput="updateSlider(this.value)">
+        <div class="love-caption" id="love-caption">Уже хорошо, но можно больше...</div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="showFinal()">Готово</button>
+      </div>
+    </div>
+
+    <!-- Экран 5: Финал -->
+    <div class="screen" id="screen-5">
+      <div class="final-heart">💖</div>
+      <h1>Сашенька, спасибо тебе за этот 2026 год!</h1>
+      <p class="subtitle">Пусть следующий год будет ещё теплее, счастливее и полным наших любимых моментов ✨</p>
+      <div class="btn-group">
+        <button class="btn btn-soft" onclick="restartQuiz()">Пройти ещё раз</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Генерация гирлянды
+    const garland = document.getElementById('garland');
+    const bulbCount = Math.floor(window.innerWidth / 38);
+    for (let i = 0; i < bulbCount; i++) {
+      const bulb = document.createElement('div');
+      bulb.className = 'bulb';
+      garland.appendChild(bulb);
+    }
+
+    // Генерация снежинок
+    const snowContainer = document.getElementById('snow-container');
+    const flakes = ['❄', '❅', '•', '✦'];
+    for (let i = 0; i < 32; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random() * 12 + 8) + 'px';
+      flake.style.opacity = Math.random() * 0.6 + 0.3;
+      flake.style.animationDuration = (Math.random() * 7 + 6) + 's';
+      flake.style.animationDelay = (Math.random() * 5) + 's';
+      snowContainer.appendChild(flake);
+    }
+
+    // Переключение экранов
+    function nextScreen(num) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + num).classList.add('active');
+    }
+
+    // Убегающая кнопка Porsche Cayenne
+    const runawayBtn = document.getElementById('runaway-btn');
+    const runawayHint = document.getElementById('runaway-hint');
+    const hints = [
+      'Ой, промахнулся 😉',
+      'Не туда, Саша!',
+      'Кнопка тоже знает правильный ответ 😌',
+      'Porsche подождёт, жми «Меня» 💕',
+      'Почти поймал... но нет!'
+    ];
+    let escapeCount = 0;
+
+    function moveButton(e) {
+      if (e) e.preventDefault();
+      const maxX = Math.min(window.innerWidth * 0.28, 120);
+      const maxY = 110;
+      const randomX = (Math.random() * 2 - 1) * maxX;
+      const randomY = (Math.random() * 2 - 1) * maxY;
+
+      runawayBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+      runawayHint.textContent = hints[escapeCount % hints.length];
+      escapeCount++;
+    }
+
+    // Убегает при попытке нажать или коснуться на телефоне
+    runawayBtn.addEventListener('pointerdown', moveButton);
+    runawayBtn.addEventListener('click', moveButton);
+
+    // Ползунок любви
+    function updateSlider(val) {
+      document.getElementById('percent-value').textContent = val + '%';
+      const slider = document.getElementById('love-slider');
+      slider.style.background = `linear-gradient(to right, #e89eb8 0%, #e89eb8 ${val}%, #efe6eb ${val}%, #efe6eb 100%)`;
+
+      const caption = document.getElementById('love-caption');
+      if (val < 20) caption.textContent = 'Саша, ты серьёзно? 🥺';
+      else if (val < 50) caption.textContent = 'Маловато будет...';
+      else if (val < 80) caption.textContent = 'Уже тепло и приятно ✨';
+      else if (val < 100) caption.textContent = 'Ещё чуть-чуть до идеала 💕';
+      else caption.textContent = 'Вот это правильный ответ! Люблю тебя 💖';
+    }
+
+    // Финал с салютом из сердечек и звёздочек
+    function showFinal() {
+      nextScreen(5);
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const symbols = ['💖', '✨', '💕', '❄️', '🤍', '⭐'];
+      for (let i = 0; i < 40; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.fontSize = (Math.random() * 16 + 14) + 'px';
+        piece.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
+        piece.style.animationDelay = (Math.random() * 1.2) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 5500);
+      }
+    }
+
+    // Перезапуск теста
+    function restartQuiz() {
+      escapeCount = 0;
+      runawayBtn.style.transform = 'translate(0, 0)';
+      runawayHint.textContent = '';
+      document.getElementById('love-slider').value = 50;
+      updateSlider(50);
+      nextScreen(1);
+    }
+  </script>
+</body>
+</html>
